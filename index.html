@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATTAKA | Conexión Textil - Prototipo</title>
+  <meta name="description" content="Ecosistema digital que conecta proveedores, costureros, distribuidores y clientes de Medellín. Prototipo con datos de ejemplo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/catalogo" aria-label="ATTAKA Conexión Textil, inicio">
+        <span class="brand-mark" data-icon="shirt" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name">ATTAKA</span>
+          <span class="brand-tag">Conexión Textil</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Principal">
+        <a href="#/catalogo" data-nav="catalogo">Catálogo</a>
+        <a href="#/carrito" data-nav="carrito">Carrito</a>
+        <a href="#/historial" data-nav="historial">Mis pedidos</a>
+        <a href="#/publicar" data-nav="publicar">Publicar</a>
+        <a href="#/perfil" data-nav="perfil">Perfil</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="auth-bar" id="auth-bar"></div>
+        <a class="icon-btn" href="#/carrito" aria-label="Carrito" id="cart-link">
+          <span data-icon="shopping-bag" aria-hidden="true"></span>
+          <span class="cart-count" id="cart-count" aria-label="artículos en el carrito">0</span>
+        </a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Cambiar a modo claro" aria-pressed="false" title="Cambiar tema">
+          <span data-icon="moon" data-icon-name="tema" aria-hidden="true"></span>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+          <span data-icon="menu" data-icon-name="menu" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="notice" role="note">
+    <span data-icon="info" aria-hidden="true"></span>
+    Prototipo para validación. <strong>Datos de ejemplo</strong>, no son precios ni productos reales de ATTAKA.
+  </div>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <!-- ============ PANTALLA 1: CATÁLOGO ============ -->
+    <section class="screen" id="screen-catalogo" aria-labelledby="h-catalogo">
+      <div class="hero">
+        <p class="eyebrow">Conectamos la cadena textil de Medellín</p>
+        <h1 id="h-catalogo">Encuentra tu prenda, sabe cuánto cuesta y qué talla te queda</h1>
+        <p class="lead">Catálogo único de proveedores, costureros y distribuidores por zona. Cotización con desglose, medidas y posventa sin perder el hilo.</p>
+
+        <div class="search-row">
+          <label class="sr-only" for="q">Buscar prendas o vendedores</label>
+          <span class="input-icon" data-icon="search" aria-hidden="true"></span>
+          <input id="q" type="search" placeholder="Buscar prenda o vendedor..." autocomplete="off" />
+        </div>
+      </div>
+
+      <details class="filters-disclosure" id="filters-disclosure">
+        <summary>Filtros</summary>
+        <div class="filters" aria-label="Filtros">
+          <label>
+            <span>Categoría</span>
+            <select id="f-cat">
+              <option value="">Cualquier categoría</option>
+              <option>Jeans</option><option>Buzos</option><option>Camisas</option><option>Vestidos</option><option>Telas</option><option>Materia prima</option>
+            </select>
+          </label>
+          <label>
+            <span>Zona de Medellín</span>
+            <select id="f-zona">
+              <option value="">Todas las zonas</option>
+              <option>Guayaquil</option>
+              <option>Bolívar</option>
+              <option>San Antonio</option>
+              <option>Placita de Flórez</option>
+              <option>Mayorista</option>
+            </select>
+          </label>
+          <label>
+            <span>Tela</span>
+            <select id="f-tela">
+              <option value="">Cualquier tela</option>
+              <option>Denim</option>
+              <option>Algodón</option>
+              <option>Poliéster</option>
+              <option>Mezcla</option>
+            </select>
+          </label>
+          <label>
+            <span>Talla</span>
+            <select id="f-talla">
+              <option value="">Cualquier talla</option>
+              <option>S</option><option>M</option><option>L</option><option>XL</option>
+            </select>
+          </label>
+        </div>
+      </details>
+
+      <p class="results-count" id="results-count" aria-live="polite"></p>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <!-- ============ PANTALLA 2: DETALLE ============ -->
+    <section class="screen" id="screen-detalle" aria-labelledby="h-detalle" hidden>
+      <nav class="breadcrumb" aria-label="Ruta">
+        <a href="#/catalogo">Catálogo</a> <span aria-hidden="true">/</span> <span id="bc-name">Prenda</span>
+      </nav>
+      <div class="detalle-grid">
+        <figure class="media media-lg">
+          <img id="d-img" alt="" src="" onerror="this.parentNode.classList.add('no-img')" />
+          <span class="fallback" data-icon="shirt" aria-hidden="true"></span>
+        </figure>
+
+        <div class="detalle-info">
+          <p class="eyebrow" id="d-zona"></p>
+          <h1 id="h-detalle"></h1>
+          <p class="vendor" id="d-vendor"></p>
+          <p class="price" id="d-price"></p>
+
+          <h2>Ficha técnica</h2>
+          <dl class="specs" id="d-specs"></dl>
+
+          <div class="detalle-actions">
+            <a class="btn btn-primary" href="#/cotizacion" id="d-quote">Solicitar cotización</a>
+            <button class="btn btn-secondary" type="button" id="d-add-cart"><span data-icon="shopping-bag" aria-hidden="true"></span> Añadir al carrito</button>
+            <button class="btn btn-secondary" type="button" id="d-cita">
+              <span data-icon="calendar" aria-hidden="true"></span> Agendar cita de prueba
+            </button>
+          </div>
+          <p class="hint" id="d-msg" role="status" hidden></p>
+          <p class="hint" id="d-cita-msg" role="status" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PANTALLA 3: COTIZACIÓN ============ -->
+    <section class="screen" id="screen-cotizacion" aria-labelledby="h-cotizacion" hidden>
+      <h1 id="h-cotizacion">Cotización con desglose de costos</h1>
+      <p class="lead">Material y mano de obra por separado. Puedes enviar una contraoferta; el vendedor acepta, rechaza o responde con otro valor.</p>
+
+      <div class="quote-grid">
+        <div class="quote-card">
+          <h2>Tu prenda</h2>
+          <ul class="quote-product" id="q-product"></ul>
+
+          <table class="breakdown">
+            <caption class="sr-only">Desglose de costos</caption>
+            <tbody>
+              <tr><th scope="row">Material</th><td id="q-material"></td></tr>
+              <tr><th scope="row">Mano de obra</th><td id="q-labor"></td></tr>
+              <tr><th scope="row">Costo de envío</th><td id="q-shipping"></td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total</th><td id="q-total"></td></tr></tfoot>
+          </table>
+
+          <p class="note"><span data-icon="receipt" aria-hidden="true"></span> Cotización de ejemplo. El valor final lo confirma el vendedor.</p>
+
+          <div class="quote-actions">
+            <button class="btn btn-secondary" type="button" id="q-counter">Enviar contraoferta</button>
+            <button class="btn btn-secondary" type="button" id="q-add-cart">Añadir al carrito</button>
+            <a class="btn btn-primary" href="#/confirmacion">Continuar a confirmación</a>
+          </div>
+          <p class="hint" id="q-msg" role="status" hidden></p>
+        </div>
+
+        <aside class="quote-card compare">
+          <h2>Comparador <span class="muted">(ejemplo)</span></h2>
+          <table class="compare-table">
+            <caption class="sr-only">Comparar cotizaciones</caption>
+            <thead><tr><th scope="col">Taller</th><th scope="col">Total</th><th scope="col">Tiempo</th></tr></thead>
+            <tbody id="q-compare"></tbody>
+          </table>
+          <p class="note">Una sola vista para elegir mejor.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ PANTALLA 4: CONFIRMACIÓN ============ -->
+    <section class="screen" id="screen-confirmacion" aria-labelledby="h-confirmacion" hidden>
+      <h1 id="h-confirmacion">Resumen antes de confirmar</h1>
+      <p class="lead">Revisa talla o medidas, color y tela. Al aceptar, queda registrado.</p>
+
+      <div class="confirm-grid">
+        <div class="confirm-card">
+          <h2>Especificaciones</h2>
+          <dl class="specs" id="c-specs"></dl>
+          <table class="breakdown">
+            <tbody>
+              <tr><th scope="row">Costo de envío</th><td id="c-shipping"></td></tr>
+              <tr><th scope="row">Total</th><td id="c-total"></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="confirm-card">
+          <h2>Tus medidas</h2>
+          <p class="muted">Registradas con guía visual. <a href="#/catalogo">Editar</a></p>
+          <dl class="specs" id="c-medidas"></dl>
+        </div>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="c-accept" />
+        <span>Acepto las especificaciones (talla o medidas, color y tela) y el resumen del pedido.</span>
+      </label>
+
+      <div class="detalle-actions">
+        <button class="btn btn-primary" type="button" id="c-confirm" disabled>
+          <span data-icon="circle-check" aria-hidden="true"></span> Confirmar pedido
+        </button>
+      </div>
+      <p class="hint" id="c-msg" role="status" hidden></p>
+      <p class="note">En el MVP se registra el pago; la pasarela de pagos en producción está fuera de alcance.</p>
+    </section>
+
+    <!-- ============ PANTALLA 5: POSVENTA ============ -->
+    <section class="screen" id="screen-posventa" aria-labelledby="h-posventa" hidden>
+      <h1 id="h-posventa">Seguimiento del pedido</h1>
+      <p class="lead">Notificaciones, cambios y devoluciones, calificaciones y reputación.</p>
+
+      <ol class="track" id="p-track"></ol>
+
+      <div class="confirm-grid">
+        <div class="confirm-card">
+          <h2>Pedido</h2>
+          <dl class="specs" id="p-detail"></dl>
+        </div>
+        <div class="confirm-card">
+          <h2>Acciones</h2>
+          <div class="stack">
+            <button class="btn btn-secondary" type="button" id="p-change">
+              <span data-icon="refresh-cw" aria-hidden="true"></span> Solicitar cambio o devolución
+            </button>
+            <button class="btn btn-secondary" type="button" id="p-rate">
+              <span data-icon="star" aria-hidden="true"></span> Calificar al vendedor
+            </button>
+            <p class="hint" id="p-msg" role="status" hidden></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ CU-05: CARROTO ============ -->
+    <section class="screen" id="screen-carrito" aria-labelledby="h-carrito" hidden>
+      <h1 id="h-carrito">Carrito de compras</h1>
+      <p class="lead">Añade o quita productos, modifica cantidad, revisa envío y especificaciones antes de confirmar.</p>
+      <div id="cart-body"></div>
+      <p class="note">En el MVP se registra el pago; la pasarela de pagos en producción está fuera de alcance.</p>
+    </section>
+
+    <!-- ============ CU-01: INGRESAR ============ -->
+    <section class="screen" id="screen-ingresar" aria-labelledby="h-ingresar" hidden>
+      <h1 id="h-ingresar">Iniciar sesión</h1>
+      <p class="lead">Accede con tu correo y contraseña. Rol asignado.</p>
+      <form class="form-card" id="login-form" novalidate>
+        <label>Correo <input id="i-correo" type="email" required autocomplete="username" /></label>
+        <label>Contraseña <input id="i-pass" type="password" required autocomplete="current-password" /></label>
+        <p class="hint" id="i-msg" role="status" hidden></p>
+        <div class="detalle-actions"><button class="btn btn-primary" type="submit">Ingresar</button><a class="btn btn-secondary" href="#/registrar">Crear cuenta</a><a class="btn-link" href="#/recuperar">Recuperar contraseña</a></div>
+      </form>
+      <p class="note">Prototipo local. No hay backend ni seguridad real; los datos se guardan en tu navegador.</p>
+    </section>
+
+    <!-- ============ CU-01: REGISTRAR ============ -->
+    <section class="screen" id="screen-registrar" aria-labelledby="h-registrar" hidden>
+      <h1 id="h-registrar">Crear cuenta</h1>
+      <p class="lead">Registro con nombre, correo, contraseña y rol. Se valida antes de crear la cuenta.</p>
+      <form class="form-card" id="register-form" novalidate>
+        <label>Nombre completo <input id="r-nombre" type="text" required /></label>
+        <label>Correo <input id="r-correo" type="email" required autocomplete="username" /></label>
+        <label>Contraseña <input id="r-pass" type="password" required minlength="4" autocomplete="new-password" /></label>
+        <label>Rol <select id="r-rol"><option value="cliente">Cliente</option><option value="proveedor">Proveedor</option><option value="costurero">Costurero</option><option value="distribuidor">Distribuidor</option><option value="admin">Administrador</option></select></label>
+        <p class="hint" id="r-msg" role="status" hidden></p>
+        <div class="detalle-actions"><button class="btn btn-primary" type="submit">Crear cuenta</button><a class="btn btn-secondary" href="#/ingresar">Ya tengo cuenta</a></div>
+      </form>
+    </section>
+
+    <!-- ============ CU-01: RECUPERAR ============ -->
+    <section class="screen" id="screen-recuperar" aria-labelledby="h-recuperar" hidden>
+      <h1 id="h-recuperar">Recuperar contraseña</h1>
+      <p class="lead">Local y sin correo real: si la cuenta existe, puedes establecer una nueva contraseña aquí. No inventamos verificación por email.</p>
+      <form class="form-card" id="recover-form" novalidate>
+        <label>Correo <input id="rec-correo" type="email" required /></label>
+        <label>Nueva contraseña (opcional) <input id="rec-nueva" type="password" minlength="4" autocomplete="new-password" /></label>
+        <p class="hint" id="rec-msg" role="status" hidden></p>
+        <div class="detalle-actions"><button class="btn btn-primary" type="submit">Recuperar</button><a class="btn btn-secondary" href="#/ingresar">Volver</a></div>
+      </form>
+    </section>
+
+    <!-- ============ CU-02: PERFIL ============ -->
+    <section class="screen" id="screen-perfil" aria-labelledby="h-perfil" hidden>
+      <h1 id="h-perfil">Perfil</h1>
+      <p class="lead">Ver datos, actividad, editar información y seguridad. <span id="pf-rol" class="badge"></span></p>
+      <p class="muted" id="pf-resumen"></p>
+
+      <form class="form-card" id="profile-form">
+        <h2>Datos personales</h2>
+        <label>Nombre <input id="pf-nombre" type="text" required /></label>
+        <label>Correo <input id="pf-correo" type="email" required /></label>
+        <label>Teléfono <input id="pf-telefono" type="tel" /></label>
+        <label>Dirección <input id="pf-direccion" type="text" /></label>
+        <label>Foto de perfil <input id="pf-foto-input" type="file" accept="image/*" /></label>
+        <p class="muted" id="pf-foto"></p>
+        <p class="hint" id="pf-msg" role="status" hidden></p>
+        <div class="detalle-actions"><button class="btn btn-primary" type="submit">Guardar</button><button class="btn btn-secondary" type="button" id="pf-cancel">Cancelar</button></div>
+      </form>
+
+      <form class="form-card" id="medidas-form">
+        <h2>Medidas</h2>
+        <p class="muted">Con guía visual; sirven para talla y confirmación. No se muestran a otros roles en este prototipo.</p>
+        <div class="form-grid">
+          <label>Contorno de pecho (cm) <input data-medida="Contorno de pecho" inputmode="numeric" /></label>
+          <label>Cintura (cm) <input data-medida="Cintura" inputmode="numeric" /></label>
+          <label>Cadera (cm) <input data-medida="Cadera" inputmode="numeric" /></label>
+          <label>Largo de pierna (cm) <input data-medida="Largo de pierna" inputmode="numeric" /></label>
+          <label>Hombro a hombro (cm) <input data-medida="Hombro a hombro" inputmode="numeric" /></label>
+          <label>Talla <input data-medida="Talla" /></label>
+        </div>
+        <p class="hint" id="mf-msg" role="status" hidden></p>
+        <button class="btn btn-primary" type="submit">Guardar medidas</button>
+      </form>
+
+      <form class="form-card" id="password-form">
+        <h2>Contraseña</h2>
+        <label>Contraseña actual <input id="pw-actual" type="password" autocomplete="current-password" /></label>
+        <label>Nueva contraseña <input id="pw-nueva" type="password" minlength="4" autocomplete="new-password" /></label>
+        <p class="hint" id="pw-msg" role="status" hidden></p>
+        <button class="btn btn-primary" type="submit">Cambiar contraseña</button>
+      </form>
+
+      <div class="form-card danger">
+        <h2>Eliminar cuenta</h2>
+        <p class="muted">Elimina tu cuenta y todos tus datos asociados. No se puede deshacer.</p>
+        <button class="btn btn-secondary" type="button" id="btn-delete">Eliminar mi cuenta</button>
+      </div>
+    </section>
+
+    <!-- ============ CU-04: HISTORIAL ============ -->
+    <section class="screen" id="screen-historial" aria-labelledby="h-historial" hidden>
+      <h1 id="h-historial">Historial de compras</h1>
+      <p class="lead">Selecciona un periodo, revisa el detalle, solicita cambio o devolución y califica.</p>
+      <label>Periodo <select id="h-period"><option value="">Todo</option><option value="30">Últimos 30 días</option><option value="90">Últimos 90 días</option><option value="365">Último año</option></select></label>
+      <div id="historial-body" class="confirm-grid"></div>
+    </section>
+
+    <!-- ============ CU-06: PUBLICAR ============ -->
+    <section class="screen" id="screen-publicar" aria-labelledby="h-publicar" hidden>
+      <h1 id="h-publicar">Publicar producto</h1>
+      <p class="lead">Rol de vendedor (proveedor, costurero, distribuidor o admin). Crear, validar, publicar, borrador, editar, sin stock.</p>
+      <form class="form-card" id="publish-form">
+        <div class="form-grid">
+          <label>Nombre <input id="pub-nombre" type="text" required /></label>
+          <label>Categoría <select id="pub-categoria"></select></label>
+          <label>Zona de Medellín <select id="pub-zona"></select></label>
+          <label>Precio (COP) <input id="pub-precio" type="number" min="0" step="100" required /></label>
+          <label>Tela <input id="pub-tela" type="text" /></label>
+          <label>Composición <input id="pub-composicion" type="text" placeholder="ej. 98% algodón, 2% elastano" /></label>
+          <label>Uso recomendado <input id="pub-uso" type="text" /></label>
+          <label>Tallas (coma) <input id="pub-tallas" type="text" placeholder="S, M, L, XL" /></label>
+          <label>Colores (coma) <input id="pub-colores" type="text" placeholder="Azul, Negro" /></label>
+          <label>URL imagen (opcional) <input id="pub-img" type="text" placeholder="assets/img/..." /></label>
+        </div>
+        <label class="check"><input id="pub-stock" type="checkbox" /> Publicar sin stock como no disponible</label>
+        <p class="hint" id="pub-msg" role="status" hidden></p>
+        <div class="detalle-actions"><button class="btn btn-primary" type="submit">Publicar</button><button class="btn btn-secondary" type="button" id="pub-draft">Guardar borrador</button><a class="btn btn-secondary" href="#/publicar">Cancelar edición</a></div>
+      </form>
+      <h2>Mis productos</h2>
+      <div id="mis-productos" class="confirm-grid"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>ATTAKA | Conexión Textil</strong> - Conectamos la cadena textil de Medellín.</p>
+      <p class="muted">Prototipo de validación . Datos de ejemplo . No se procesan pagos ni se registra información.</p>
+      <p class="muted">Roles: proveedor . costurero . distribuidor . cliente . administrador. Zonas: Guayaquil, Bolívar, San Antonio, Placita de Flórez, Mayorista.</p>
+    </div>
+  </footer>
+
+  <script src="store.js"></script>
+  <script src="icons.js"></script>
+  <script src="theme.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
